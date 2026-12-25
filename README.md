@@ -4,13 +4,13 @@ When a team concedes a goal, where should the defenders have been?
 
 Ghost XI answers that with "ghosts". A ghost is where a typical pro defender would be standing, given how the play unfolded. Put the ghosts next to the real defenders and you can see who was out of position, and by how much.
 
-Pro clubs call this ghosting. I love soccer, so I wanted to build it myself.
+Pro clubs call this ghosting. I love soccer (I am from Ecuador), so I truly wanted to build it myself.
 
 [![The Ghost XI demo: real defenders as numbered dots, their ghosts as pale rings](docs/screenshot.png)](https://julianmunozcarrera.github.io/ghost-xi/)
 
-## In short
+## In short/summary
 
-- **3.5 m.** How far the ghost lands from the real defender, guessing 5 seconds ahead. The best simple rule misses by 8.1 m.
+- **3.5 m.** How far the ghost lands from the real defender, guessing 5 seconds ahead. The best simple rule misses by 8.1m.
 - **23 matches.** 20 of them tracked from the normal TV broadcast, where about 14 of 22 players are on screen.
 - **4 ms.** One run of the model. It is small enough to run live in a web page.
 - **One honest surprise.** Being far from your ghost does not predict goals. Details below.
@@ -26,7 +26,7 @@ Pick one of 19 real Liverpool goals. Press play. Then drag the ball or any playe
 ## How it works
 
 1. **Watch.** The model studied 345,504 moments from 23 pro matches. Each moment is the position of the ball and the players.
-2. **Hide and guess.** In training we hide a defender and ask: he stood here a few seconds ago, the play went like this, where is he now? The model guesses, we show it the truth, and it gets a little better. Repeat 2 million times.
+2. **Hide and guess.** In training we hide a defender and ask the following: he stood here a few seconds ago, the play went like this, where is he now? The model guesses, we show it the truth, and it gets a little better. Repeat 2 million times.
 3. **Compare.** On a new goal, the model's guess is the ghost.
 
 The model is a small transformer with 102,082 parameters. Every player and the ball is one "token", and each token looks at all the others before answering. It is small on purpose, so it can run in a web page in a few milliseconds.
@@ -71,29 +71,29 @@ More checks, all 5 seconds ahead:
 
 | Check | Result |
 |---|---|
-| One defender hidden. Ghost XI vs the rule "move like your teammates" | 3.5 m vs 5.9 m |
-| Matches tracked from TV only | 3.5 m |
-| Matches tracked in the stadium only | 3.3 m |
+| One defender hidden. Ghost XI vs the rule "move like your teammates" | 3.5m vs 5.9m |
+| Matches tracked from TV only | 3.5m |
+| Matches tracked in the stadium only | 3.3m |
 
 So the model is more than twice as close as the best simple rule, and it holds up on TV tracking.
 
 ### Does being far from your ghost mean you made a mistake?
 
-This is the part I expected to work, and it did not.
+This is the part I expected to work and it did not.
 
 I ran the ghosts on three kinds of moments, starting 8 seconds before each one. "Off by" is the distance between a defender and his ghost.
 
 | Kind of moment | How many | Average defender off by | Worst defender off by |
 |---|---|---|---|
-| Ordinary moments near goal | 4,818 | 4.3 m | 8.8 m |
-| Shots that did not go in | 422 | 4.2 m | 8.6 m |
-| Goals | 57 | 4.5 m | 9.0 m |
+| Ordinary moments near goal | 4,818 | 4.3m | 8.8m |
+| Shots that did not go in | 422 | 4.2m | 8.6m |
+| Goals | 57 | 4.5m | 9.0m |
 
 If goals came from defenders being out of position, the goal row would be clearly higher. It is not. 4.5 m against 4.3 m is too close to call a difference.
 
 I also checked if a defense made of ghosts would give the attack less space in front of goal. It gives up about the same (40% for both on goals).
 
-What I take from this: **the ghost shows what a typical defender would do. Being far from it means you did something unusual. It does not mean you did something wrong.** A press, an offside trap or a smart gamble all look unusual too. The tool is good for finding the moments worth looking at. It cannot judge them for you.
+What I took/learned from this: **the ghost shows what a typical defender would do. Being far from it means you did something unusual. It does not mean you did something wrong.** A press, an offside trap or a smart gamble all look unusual too. The tool is good for finding the moments worth looking at. It cannot judge them for you.
 
 ### From TV picture to pitch positions
 
@@ -111,7 +111,7 @@ The last piece is turning a TV picture into positions on the pitch. I can not sh
 
 ### The website runs the same model
 
-The model is written three times: PyTorch for training, NumPy for analysis, JavaScript for the website. A test checks that the JavaScript version gives the same ghosts as Python. The biggest difference is under 0.001 m. One run takes about 4 ms.
+The model is written three times therefore meaning that PyTorch was for training, NumPy for analysis, JavaScript for the website. A test checks that the JavaScript version gives the same ghosts as Python. The biggest difference is under 0.001m. One run takes about 4 ms.
 
 ## What it cannot do yet
 
